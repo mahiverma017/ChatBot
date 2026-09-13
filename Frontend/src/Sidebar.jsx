@@ -2,6 +2,7 @@ import "./Sidebar.css";
 import { useContext, useEffect, useState } from "react";
 import { MyContext } from "./MyContext";
 import { v1 as uuidv1 } from "uuid";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Sidebar() {
     const { allThreads, setAllThreads, currThreadId, setCurrThreadId, setNewChat, setPrevChats, sidebarOpen, setSidebarOpen, setPrompt, setReply } = useContext(MyContext);
@@ -38,7 +39,7 @@ function Sidebar() {
         setCurrThreadId(newTheadId);
 
         try {
-            const response = await fetch(`http://localhost:8080/api/thread/${newTheadId}`);
+            const response = await fetch(`${API_URL}/api/thread/${newTheadId}`);
             const res = await response.json();
             console.log(res);
             setPrevChats(res);
@@ -56,7 +57,7 @@ function Sidebar() {
 
     const deleteThread = async (threadId) => {
         try {
-            const response = await fetch(`http://localhost:8080/api/thread/${threadId}`, { method: "DELETE" });
+            const response = await fetch(`${API_URL}/api/thread/${threadId}`, { method: "DELETE" });
             const res = await response.json();
             console.log(res);
 

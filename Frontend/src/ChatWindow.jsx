@@ -3,6 +3,7 @@ import Chat from "./Chat"
 import { useContext, useState, useEffect } from "react";
 import { MyContext } from "./MyContext";
 import { BeatLoader } from "react-spinners";
+const API_URL = import.meta.env.VITE_API_URL;
 
 
 function ChatWindow() {
@@ -27,7 +28,7 @@ function ChatWindow() {
         };
 
         try {
-            const response = await fetch("http://localhost:8080/api/chat", options);
+            const response = await fetch(`${API_URL}/api/chat`, options);
             const res = await response.json();
             console.log(res);
             setReply(res.reply);
