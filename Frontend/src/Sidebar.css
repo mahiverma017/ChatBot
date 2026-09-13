@@ -1,0 +1,207 @@
+.sidebar {
+    background-color: #1a1a1a;
+    color: #b4b4b4;
+    height: 100vh;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.5);
+    transition: transform 0.6s ease;
+}
+
+.sidebar.closed {
+    transform: translateX(-100%);
+    width: 0;
+    overflow: hidden;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.logoBox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px;
+    padding: 10px;
+}
+
+.logo {
+    margin: 0;
+    font-size: larger;
+}
+
+.fa-xmark {
+    display: inline-block;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.fa-xmark:hover {
+    transform: scale(1.25);
+}
+
+
+button {
+    background-color: transparent;
+    margin: 10px;
+    padding: 10px;
+    cursor: pointer;
+    width: 300px;
+    text-align: start;
+    border: none;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+button i {
+    margin: 0px 7px 0px 8px;
+    font-size: 16px;
+}
+
+button span {
+    font-size: 15px;
+}
+
+.history {
+    margin: 10px;
+    margin-right: 0;
+    padding: 10px;
+    height: 100%;
+    overflow-y: scroll;
+}
+
+.history h5 {
+    color: #8e8e8e;
+    margin-bottom: 0px;
+}
+
+.history ul {
+    padding: 10px 0px;
+}
+
+.history li {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+    padding: 0px 5px;
+    margin-bottom: 0.3rem;
+    font-size: 15px;
+    border: solid 4px transparent;
+    position: relative;
+}
+
+.history li:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+.history li i {
+    margin: 6px 14px 6px 0px;
+    font-size: 6px;
+
+}
+
+.history span {
+    overflow-x: auto;
+    white-space: nowrap;
+
+}
+
+.history span::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari */
+}
+
+.menuBar {
+    margin-left: auto;
+    padding-left: 8px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    opacity: 0;
+}
+
+.menuBar i {
+    font-size: 10px !important;
+    color: white;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.history li:hover .menuBar {
+    opacity: 1;
+}
+
+.threadMenu {
+    position: absolute;
+    right: 10px;
+    top: 35px;
+    width: 120px;
+    background: #2a2a2a;
+    border: 0.5px solid #414141;
+    border-radius: 8px;
+    padding: 5px;
+    z-index: 10;
+}
+
+.threadMenu div {
+    padding: 8px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    color: rgb(255, 80, 80);
+}
+
+.threadMenu div i{
+    font-size: 12px;
+    margin: 1px 4px 1px 0px !important; 
+    color: rgb(255, 80, 80);
+}
+
+
+
+.sign {
+    margin: 10px;
+    padding: 10px;
+    border-top: solid 0.2px rgba(255, 255, 255, 0.5);
+    display: flex;
+}
+
+.sign i {
+    color: #ff7504;
+    margin-right: 8px;
+    font-size: larger;
+}
+
+.highlighted {
+    background-color: rgb(49, 49, 49);
+    border-radius: 12px;
+}
+
+@media (max-width: 1050px) {
+    .sidebar {
+        position: fixed;
+        z-index: 1000;
+        transition: transform 0.3s ease;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        position: fixed;
+        width: 280px;
+        z-index: 1000;
+        transition: transform 0.3s ease;
+    }
+
+    .history li {
+        border: solid 3px transparent;
+        font-size: 14px;
+    }
+}

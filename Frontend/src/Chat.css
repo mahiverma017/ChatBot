@@ -1,0 +1,74 @@
+.chatArea {
+    flex: 1;
+    width: 100%;
+    overflow-y: auto;
+}
+
+.chats {
+    width: 700px;
+    max-width: 100%;
+    padding: 8rem 0;
+    margin: 0 auto;
+}
+
+/* highlights colors */
+.hljs {
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 0.5px solid #414141;
+    border-radius: 12px;
+}
+
+.hljs-string {
+    color: #00d4ff;
+}
+
+.hljs-doctag, .hljs-keyword, .hljs-meta .hljs-keyword, .hljs-template-tag, .hljs-template-variable, .hljs-type, .hljs-variable.language_ {
+    color: rgb(255, 103, 83);
+}
+
+.hljs-number {
+    color: #6f42c1;
+}
+
+
+
+.userDiv {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 0.9rem;
+}
+
+.userMsg {
+    background-color: #ec6a00;
+    padding: 10px 20px;
+    border-radius: 12px;
+    margin-left: 15rem;
+    max-width: 500px;
+    width: fit-content;
+}
+
+.modelDiv{
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+
+@media (max-width: 600px) {
+    .chats {
+        width: 100%;
+        padding: 5rem 15px 2rem;
+        box-sizing: border-box;
+    }
+
+    .userMsg {
+        margin-left: auto;
+        max-width: 80%;
+        padding: 9px 15px;
+    }
+
+    .modelDiv {
+        width: 100%;
+        line-height: 1.5;
+    }
+}
